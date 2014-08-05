@@ -2,6 +2,12 @@ These are just my personal notes, take no notice of them :)
 
 ## Proposals
 
+### Documenation
+
+- Adopt Symfony / CMF community standards for documentation
+- Migrate to Sphinx and readthedocs.org
+- Move installation instructions from README to doc
+
 ### Towards regression testing
 
 - Switch to single repository
