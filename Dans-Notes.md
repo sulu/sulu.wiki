@@ -17,6 +17,11 @@ These are just my personal notes, take no notice of them :)
 - Introduce behat tests
 - Docker PR builder
 
+### Towards Javascript testing
+
+- TestingBundle should provide bootstrapping for karma tests
+- We should become good at Karma
+
 ## Issues
 
 The PhpcrTestCase looks quite scary. Why have this mix of mocks, real classes and an actual persitence backend? Why not just simply instantiate an AppKernel?
