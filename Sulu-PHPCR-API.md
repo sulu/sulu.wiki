@@ -94,7 +94,7 @@ $structure = $session->getNode('/sulu/sulu_io/contents/hello');
 (boolean) $structure->isShadow(); // COMPUTED: If the current node is a shadow of a different concrete language
 
 # System methods
-(integer) $structure->getNodeType(); 
+(integer) $structure->getRole();  // CONTENT, INTERNAL_LINK, EXTERNAL_LINK (aka NodeType)
 (integer) $structure->getCreator();
 (integer) $structure->getChanger();
 (integer) $structure->getState();
@@ -105,3 +105,12 @@ $structure = $session->getNode('/sulu/sulu_io/contents/hello');
 // Navigation
 (array)   $structure->getNavContexts();
 ````
+
+Changes from the existing API
+
+- Renamed `getNodeType` to `getRole`: "NodeType" conflicts with the PHPCR concept. Role implies that this node "acts as" something
+  i.e. acts as content, internal_link, etc.
+- Renamed `getGlobalState` to `getComputedState`
+- Various changes for the locale methods.
+
+
