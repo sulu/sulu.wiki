@@ -179,6 +179,9 @@ class SomeStructureCache extends Structure
 
 #### Field abstraction
 
+We separate the access of the raw PHPCR property and the "sulu" property by adding the concept of
+the [field](http://en.wikipedia.org/wiki/Field_(computer_science)):
+
 ````php
 
 class SomeStructureCache extends Structure
