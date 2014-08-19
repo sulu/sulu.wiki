@@ -69,7 +69,9 @@ Current persisted system properties:
 | {locale}enabledShadowLanguages | Array | List of languages that are "shadowed" | |
 | {locale}isShadow | Boolean | If the node in the prefixed language is a shadow | |
 
-Runtime properties (i.e. items which are inferred from the environment and the persisted properties):
+### Runtime properties 
+
+(i.e. items which are inferred from the environment and the persisted properties):
 
 | Name | Description |
 | ---- | ----------- |
@@ -78,7 +80,7 @@ Runtime properties (i.e. items which are inferred from the environment and the p
 | {locale}globalState | Determined from state of this and ancestor nodes |
 | {locale}concreteLanguage | Determined by comparing all the existing languages against the "shadow" languages |
 
-Proposed API:
+###Proposed API
 
 ````php
 $structure = $session->getNode('/sulu/sulu_io/contents/hello');
