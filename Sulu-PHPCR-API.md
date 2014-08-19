@@ -57,6 +57,7 @@ the "mapping" operation done by `ContentMapper` is not required.
 Current persisted system properties:
 
 | Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
 | {locale}shadowBaseLanguage | String | Language to use when shadow is enabled | |
 | {locale}nodeType | integer | ? | |
 | {locale}creator | Integer | ID of user that created this node | |
