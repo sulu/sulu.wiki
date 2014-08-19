@@ -28,25 +28,75 @@ files). The generated structures are kept in the cache directory and extend the
 
 The `ContentMapper` then maps values from the PHPCRNode to the `Structure` class.
 
+### sulu:structure node type
+
+I propose that we make all node types in `content` extend from a `sulu:structure` node type.
+
+This node type would be a simple definition:
+
+````
+[sulu:structure] > nt:unstructured
+````
+
+And as you can see from above it would exact exactly like the node type `nt:unstructured` but
+would allow us to do two things:
+
+- `SELECT FROM [sulu:structure] WHERE ...`: Target SQL queries
+- Cast `sulu:structure` nodes to domain objects.
+
+The second point is very beneficial, as it allows us to most (if not all) the logic in the content
+mapper within a domain object (f.e. `Sulu\Bundle\CoreBundle\Node\Structure`).
+
+## The unified Structure
+
+So we are effectively going to unify the `PHPCR\NodeInterface` class and the `Structure` class so that
+the "mapping" operation done by `ContentMapper` is not required.
+
 ### System properties
 
-Current system properties:
+Current persisted system properties:
 
-| Name | Type |  | Action
-| shadowBaseLanguage | 
-| nodeType | 
-| webspaceKey |
-| languageCode |
-| creator |
-| changer |
-| created |
-| nodeState |
-| navContexts |
-| globalState |
-| published |
-| enabledShadowLanguages |
-| concreteLanguage |
+| Name | Type | Description | Notes |
+| {locale}shadowBaseLanguage | String | Language to use when shadow is enabled | |
+| {locale}nodeType | integer | ? | |
+| {locale}creator | Integer | ID of user that created this node | |
+| {locale}changer | Integer | ID of user that last changed this node | |
+| {locale}created | DateTime | Date was created | |
+| {locale}state | Integer | |
+| {locale}navContexts | Array | Navigation contexts | Should this be here? Could this be an extension or plugin? |
+| {locale}published | Date Time | Date node was published | |
+| {locale}enabledShadowLanguages | Array | List of languages that are "shadowed" | |
+| {locale}isShadow | Boolean | If the node in the prefixed language is a shadow | |
 
+Runtime properties (i.e. items which are inferred from the environment and the persisted properties):
 
-| isShadow | Boolean | 
+| {locale}webspaceKey | Determined from the environment
+| {locale}languageCode | Inferred from env. and persisted properties
+| {locale}globalState | Determined from state of this and ancestor nodes
+| {locale}concreteLanguage | Determined by comparing all the existing languages against the "shadow" languages
 
+Proposed API:
+
+````php
+$structure = $session->getNode('/sulu/sulu_io/contents/hello');
+
+# Locale methods
+(string)  $structure->getLocale(); // COMPUTED: return the runtime locale of the node (aka LanguageCode)
+(array)   $structure->getLocales(); // get all mapped locales on this node (including shadows)
+(array)   $structure->getConcreteLocales(); // COMPUTED: return the concrete locales (i.e. locales which are not shadows)
+(string)  $structure->getShadowBaseLocale();
+(array)   $structure->getShadowLocales(); // return the locales for which shadowing is enabled
+(boolean) $structure->isShadow(); // COMPUTED: If the current node is a shadow of a different concrete language
+
+# System methods
+(integer) $structure->getNodeType(); 
+(integer) $structure->getCreator();
+(integer) $structure->getChanger();
+(integer) $structure->getState();
+(integer) $structure->getComputedState(); // COMPUTED: aka. Global state, aka. Inherited State
+(boolean) $structure->getPublished();
+(string)  $structure->getWebspaceKey(); // COMPUTED: do we really need this?
+
+// Navigation
+(array)   $structure->getNavContexts();
+````
