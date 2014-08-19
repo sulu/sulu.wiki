@@ -71,10 +71,12 @@ Current persisted system properties:
 
 Runtime properties (i.e. items which are inferred from the environment and the persisted properties):
 
-| {locale}webspaceKey | Determined from the environment
-| {locale}languageCode | Inferred from env. and persisted properties
-| {locale}globalState | Determined from state of this and ancestor nodes
-| {locale}concreteLanguage | Determined by comparing all the existing languages against the "shadow" languages
+| Name | Description |
+| ---- | ----------- |
+| {locale}webspaceKey | Determined from the environment |
+| {locale}languageCode | Inferred from env. and persisted properties |
+| {locale}globalState | Determined from state of this and ancestor nodes |
+| {locale}concreteLanguage | Determined by comparing all the existing languages against the "shadow" languages |
 
 Proposed API:
 
