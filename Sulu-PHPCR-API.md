@@ -146,8 +146,9 @@ Where `getProperty` would return the PHPCR property (either the original or a wr
 
 #### Cache maps
 
-````php
+Wrapping the properties:
 
+````php
 class SomeStructureCache extends Structure
 {
     public function getProperties()
@@ -159,3 +160,47 @@ class SomeStructureCache extends Structure
         }
     }
 }
+````
+
+Graphing the property attributes:
+
+````php
+class SomeStructureCache extends Structure
+{
+    public function init()
+    {
+        $this->getProperty('???')->setFoo();
+        $this->getProperty('???')->setFoo();
+    }
+}
+````
+
+**Doesn't work**: We need an abstraction to access the translated properties.
+
+#### Field abstraction
+
+````php
+
+class SomeStructureCache extends Structure
+{
+    public function init()
+    {
+        $field1 = new Field('article');
+        $field1->setAttributes(array(
+            'title' => array(
+                'de' => 'Ort',
+                'en' => 'Place',
+            ),
+        ));
+        $this->addField($field1);
+    }
+}
+
+$someStructure = $session->get('/some/structure');
+
+$someStructuture->setFieldLocale('de');
+
+// access the field value through the field proxy
+$article = $someStructure->getField('article')->getValue();
+$article = $someStructure->getProperty('i18n:de-article')->getValue();
+````
