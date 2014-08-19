@@ -113,4 +113,49 @@ Changes from the existing API
 - Renamed `getGlobalState` to `getComputedState`
 - Various changes for the locale methods.
 
+## Structure Properties and Extensions
 
+### Properties
+
+Issues:
+
+- The existing `Sulu\...\Property` class conflicts with the PHPCR concept of Property.
+  - Renmae: `Property` => `Field`
+  - Leave as `Property` and wrap the PHPCR property (so its still the property
+- The property is a mix of the attributes of the PHPCR property and the attributes of the "template" property.
+  - It has both get/set Value and metadata about the property in the same class
+- ContentType refers to the type of the property. It should be renamed to `PropertyType`.
+
+Solutions:
+
+  - Rename: `Property` => `StructureProperty`
+  - Renmae: `Property` => `PropertyTemplate`
+    - Remove `get|setValue`
+    - Add `getPropertyTemplate` method to the PHPCR node.
+
+#### Break "template" property class out
+
+````php
+$node = $sesssion->getNode('/foo');
+
+$maxOccurs = $node->getProperty('foobar')->getTemplate()->getMaxOccurs();
+$tags = $node->getProperty('foobar')->getTemplate()->getTags();
+````
+
+Where `getProperty` would return the PHPCR property (either the original or a wrapped one).
+
+#### Cache maps
+
+````php
+
+class SomeStructureCache extends Structure
+{
+    public function getProperties()
+    {
+        foreach (parent::getProperties() as $phpcrProperty) {
+            $this->addChild(new StructureProperty(
+                $phpcrProperty,
+
+        }
+    }
+}
