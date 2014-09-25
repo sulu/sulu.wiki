@@ -35,3 +35,30 @@ I wonder if **components** would be better, e.g. Component is used by Magnolia C
 
 - https://documentation.magnolia-cms.com/display/DOCS45/Components
 
+Structures, Pages and Components
+--------------------------------
+
+Currently there is a `templates/` directory containing the XML templates for the *structures*.
+
+I propose we rename `templates/` to `pages/` and so we have the following file structure:
+
+````
+app/
+  Resources/
+    pages/
+      homepage.xml
+      product.xml
+      product-overview.xml
+      faq.xml
+    components/
+      hotel.xml
+      banner.xml
+      sidebar.xml
+```` 
+
+Class Inheritance and Packaging
+-------------------------------
+
+We maintain the `Structure` class, but it becomes the abstract super-type of new `Page` and `Component` classes.
+
+The new class should be contained within the Core package it represents a fundamental concept of the Sulu CMF.
