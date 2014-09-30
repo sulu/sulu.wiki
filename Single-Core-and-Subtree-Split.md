@@ -38,6 +38,7 @@ be maintained as as independent packages via. subtree splot
 1. [ ] Script to migrate issues (? could be done afterwards)
 1. [ ] Write script to maintain the subtree splits
 1. [ ] Update `sulu-cmf/sulu` composer file to include replace stuff as with [Symfony](https://github.com/symfony/symfony/blob/master/composer.json).
+1. [ ] Update `travis.yml` to run the individual bundle tests as with `symfony/symfony`.
 
 ## Deployment task list
 
