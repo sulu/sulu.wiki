@@ -30,13 +30,22 @@ be maintained as as independent packages via. subtree splot
 - SuluProductBundle
 - SuluSalesOrderBundle
 - SuluSalesCoreBundle
-- SuluSalesInvoidBundle
+- SuluSalesInvoiceBundle
+
+## To split or not to split (right now)
+
+Should we do the migration and the tree splitting at the same time?
+
+- **+**: The tests in the existing repositories will continue to work as all dependencies are already installed and there is no need to do a composer install for each bundle.
+- **+**: We can assume that nobody is using any of the bundles standalone and that existing deployments will continue to function using the existing repositories (the next version of sulu-standard will include only `sulu/sulu`
+
+- **-**: 
 
 ## Preparation task list
 
 1. [x] Write rewrite script to rewrite the selected repositories into core.
 1. [ ] Script to migrate issues (? could be done afterwards)
-1. [ ] Write script to maintain the subtree splits
+1. [ ] Write script to maintain the subtree splits (e.g. [use this github hook](https://github.com/dflydev/dflydev-git-subsplit-github-webhook) needs `redis` and `ansible` ...
 1. [ ] Update `sulu-cmf/sulu` composer file to include replace stuff as with [Symfony](https://github.com/symfony/symfony/blob/master/composer.json).
 1. [ ] Update `travis.yml` to run the individual bundle tests as with `symfony/symfony`.
 
