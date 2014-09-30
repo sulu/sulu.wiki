@@ -1,5 +1,13 @@
 This page proposes and outlines the steps necessary to have a single repository with the core Sulu components and bundles whilst maintaining separate packages.
 
+## Obstacles
+
+- All depdencies need to be declared in composer.json
+  - [ ] massive search
+  - [ ] ... ?
+- Update absolute paths:
+  - [ ] @SecurityBundle:DependencyInjection/Configuration.php - vendor/blah/blah
+
 ## Aim
 
 We should aim to:
