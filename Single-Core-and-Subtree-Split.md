@@ -1,13 +1,5 @@
 This page proposes and outlines the steps necessary to have a single repository with the core Sulu components and bundles whilst maintaining separate packages.
 
-## Obstacles
-
-- All depdencies need to be declared in composer.json
-  - [ ] massive search
-  - [ ] ... ?
-- Update absolute paths:
-  - [ ] @SecurityBundle:DependencyInjection/Configuration.php - vendor/blah/blah
-
 ## Aim
 
 We should aim to:
@@ -74,4 +66,31 @@ The main benefit to this approach are centered around imporved developer efficie
 
 ## Disadvantages
 
-1. ?
+1. All external bundle dependencies must be declared both in the Bundle and in `sulu/sulu`
+
+## Obstacles
+
+- All depdencies need to be declared in composer.json
+  - [ ] massive search
+  - [ ] ... ?
+- Update absolute paths:
+  - [ ] @SecurityBundle:DependencyInjection/Configuration.php - vendor/blah/blah
+
+## Migrating PRs / Issues
+
+Migrating PRs presents a challenge which can be overcome in at least 2 ways:
+
+1. Rewriting the history of the PR branch and pulling that branch from `sulu/sulu`.
+1. Copying the changes into `sulu/sulu` and making a new commit
+
+The second option would be preferable. It would suffice to:
+
+````
+$ cp /path/to/Bundle/SuluFoobarBundle/* /path/to/sulu-cmf/sulu/src/Sulu/Bundle/SuluFoobarBundle/
+$ cd /path/to/sulu-cmf/sulu/src/Sulu/Bundle/SuluFoobarBundle
+$ git branch my_new_pr
+$ git add *
+$ git commit -m "My changes"
+$ git push origin my_new_pr
+````
+````
