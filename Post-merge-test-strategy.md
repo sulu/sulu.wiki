@@ -12,6 +12,7 @@ Our current workflow
 ## Proposal
 
 - Speed: **Do not** test with either MySQL or Postgres, use sqlite instead (database dropping and recreation can be almost instantaneous).
+  - MySQL and Postgres can both be tested instead in Sulu-Standard as regression tests.
 - Speed: Replace any functional tests with Behat tests in sulu-standard where possible.
 - Add full functional tests to sulu-standard
 - Fixtures: Create a test website bundle which provides a complex, fully-featured site.
