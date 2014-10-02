@@ -1,4 +1,4 @@
-Our current workflow
+Our current workflow is sub-optimal. It is difficult to develop (no fixtures, no feature isolation) and very hard to test (no automated regression tests).
 
 ## Current issues
 
